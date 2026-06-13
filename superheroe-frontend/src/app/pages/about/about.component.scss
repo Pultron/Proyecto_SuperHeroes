@@ -1,0 +1,19 @@
+.about-page {
+  max-width: 760px;
+  background: #fff;
+  border: 1px solid #dce4e8;
+  border-radius: 8px;
+  padding: 28px;
+  box-shadow: 0 6px 18px rgba(38, 50, 56, 0.08);
+
+  h1 {
+    margin: 0 0 12px;
+    color: #263238;
+  }
+
+  p {
+    color: #455a64;
+    line-height: 1.7;
+    margin: 0;
+  }
+}

@@ -1,0 +1,52 @@
+<section class="quiz-page">
+  <header class="page-header">
+    <h1>Quiz de Superheroes</h1>
+    <p>{{ message }}</p>
+  </header>
+
+  @if (loading) {
+    <div class="panel-state">Cargando quiz...</div>
+  } @else if (question) {
+    <div class="score-bar">
+      <span>Puntaje: {{ score }} / {{ attempts }}</span>
+      <button type="button" (click)="newQuestion()">Nueva pregunta</button>
+    </div>
+
+    <article class="question-panel">
+      <span class="clue-label">Pista: {{ question.clueTitle }}</span>
+      <p>{{ question.clue }}</p>
+    </article>
+
+    <div class="options-grid">
+      @for (option of question.options; track option.id) {
+        <button
+          type="button"
+          class="option-card"
+          [class.correct]="answered && option.id === question.hero.id"
+          [class.wrong]="answered && selectedHeroId === option.id && !correct"
+          (click)="answer(option.id)"
+          [disabled]="answered"
+        >
+          <span>{{ option.nombre }}</span>
+        </button>
+      }
+    </div>
+
+    @if (answered) {
+      <section class="result-panel" [class.success]="correct" [class.error]="!correct">
+        @if (correct) {
+          <h2>Correcto</h2>
+          <p>Si era {{ question.hero.nombre }}.</p>
+        } @else {
+          <h2>No era ese</h2>
+          <p>El heroe correcto era {{ question.hero.nombre }}.</p>
+        }
+
+        <img [src]="imagePath(question.hero.imagen_url)" [alt]="question.hero.nombre">
+        <button type="button" (click)="newQuestion()">Siguiente pregunta</button>
+      </section>
+    }
+  } @else {
+    <div class="panel-state">{{ message }}</div>
+  }
+</section>

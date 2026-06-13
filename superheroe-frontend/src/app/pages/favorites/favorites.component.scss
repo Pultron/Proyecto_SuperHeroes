@@ -1,0 +1,81 @@
+.favorites-container {
+  h1 {
+    margin: 0 0 8px;
+    color: #263238;
+  }
+}
+
+.message {
+  color: #546e7a;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.loading,
+.empty-state {
+  min-height: 240px;
+  display: grid;
+  place-items: center;
+  color: #546e7a;
+  background: #fff;
+  border: 1px solid #dce4e8;
+  border-radius: 8px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+@media (min-width: 1000px) {
+  .hero-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.hero-card {
+  background: #fff;
+  border: 1px solid #dce4e8;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(38, 50, 56, 0.08);
+}
+
+.hero-image {
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  background: #e9eef1;
+}
+
+.hero-content {
+  padding: 14px;
+
+  h2 {
+    margin: 0 0 10px;
+    color: #263238;
+    font-size: 1.1rem;
+  }
+
+  p {
+    color: #455a64;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin: 7px 0;
+  }
+}
+
+.btn-danger {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #c62828;
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}

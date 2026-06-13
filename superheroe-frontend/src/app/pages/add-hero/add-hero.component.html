@@ -1,0 +1,69 @@
+<section class="add-hero-container">
+  <div class="form-header">
+    <h1>Reclutar Nuevo Defensor</h1>
+  </div>
+
+  <div class="main-layout">
+    <aside class="preview-section">
+      <div class="preview-card">
+        <div class="image-container">
+          <img [src]="fullImagePath" alt="Vista previa">
+        </div>
+        <div class="preview-info">
+          <h2>{{ heroData.nombre || 'Nombre del Heroe' }}</h2>
+          <span>{{ heroData.poder || 'Superpoder' }}</span>
+        </div>
+      </div>
+    </aside>
+
+    <form [formGroup]="heroForm" (ngSubmit)="onSubmit()" class="hero-form">
+      <div class="form-group">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" type="text" formControlName="nombre">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="poder">Superpoder</label>
+          <input id="poder" type="text" formControlName="poder">
+        </div>
+
+        <div class="form-group">
+          <label for="fortaleza">Fortaleza</label>
+          <input id="fortaleza" type="text" formControlName="fortaleza">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="resistencia">Resistencia</label>
+          <input id="resistencia" type="text" formControlName="resistencia">
+        </div>
+
+        <div class="form-group">
+          <label for="debilidad">Debilidad</label>
+          <input id="debilidad" type="text" formControlName="debilidad">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Seleccionar Imagen del Repositorio Local</label>
+        <div class="custom-file-upload">
+          <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*">
+          <button type="button" class="btn-browse" (click)="fileInput.click()">Buscar imagen</button>
+          @if (fileNameSelected) {
+            <span class="file-name">{{ fileNameSelected }}</span>
+          }
+        </div>
+        <small>La imagen debe existir fisicamente en <code>src/assets/images/</code>.</small>
+      </div>
+
+      <div class="actions">
+        <button type="submit" [disabled]="heroForm.invalid || loading" class="btn-submit">
+          {{ loading ? 'Guardando...' : 'Guardar Heroe' }}
+        </button>
+        <button type="button" class="btn-secondary" (click)="resetForm()">Limpiar</button>
+      </div>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,78 @@
+<section class="compare-page">
+  <header class="page-header">
+    <h1>Comparar Superheroes</h1>
+    <p>{{ message }}</p>
+  </header>
+
+  @if (loading) {
+    <div class="panel-state">Cargando heroes...</div>
+  } @else {
+    <div class="selectors">
+      <label>
+        Heroe 1
+        <select [(ngModel)]="firstHeroId">
+          <option [ngValue]="0">Selecciona un heroe</option>
+          @for (hero of heroes; track hero.id) {
+            <option [ngValue]="hero.id">{{ hero.nombre }}</option>
+          }
+        </select>
+      </label>
+
+      <label>
+        Heroe 2
+        <select [(ngModel)]="secondHeroId">
+          <option [ngValue]="0">Selecciona un heroe</option>
+          @for (hero of heroes; track hero.id) {
+            <option [ngValue]="hero.id">{{ hero.nombre }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    @if (firstHeroId && secondHeroId && firstHeroId === secondHeroId) {
+      <p class="warning">Selecciona dos heroes diferentes.</p>
+    }
+
+    @if (canCompare && firstHero && secondHero) {
+      <div class="compare-grid">
+        <article class="hero-summary">
+          <img [src]="imagePath(firstHero.imagen_url)" [alt]="firstHero.nombre">
+          <h2>{{ firstHero.nombre }}</h2>
+        </article>
+
+        <article class="hero-summary">
+          <img [src]="imagePath(secondHero.imagen_url)" [alt]="secondHero.nombre">
+          <h2>{{ secondHero.nombre }}</h2>
+        </article>
+      </div>
+
+      <div class="compare-table">
+        <div class="row header">
+          <span>Atributo</span>
+          <strong>{{ firstHero.nombre }}</strong>
+          <strong>{{ secondHero.nombre }}</strong>
+        </div>
+        <div class="row">
+          <span>Poder</span>
+          <p>{{ firstHero.poder }}</p>
+          <p>{{ secondHero.poder }}</p>
+        </div>
+        <div class="row">
+          <span>Fortaleza</span>
+          <p>{{ firstHero.fortaleza }}</p>
+          <p>{{ secondHero.fortaleza }}</p>
+        </div>
+        <div class="row">
+          <span>Resistencia</span>
+          <p>{{ firstHero.resistencia }}</p>
+          <p>{{ secondHero.resistencia }}</p>
+        </div>
+        <div class="row">
+          <span>Debilidad</span>
+          <p>{{ firstHero.debilidad }}</p>
+          <p>{{ secondHero.debilidad }}</p>
+        </div>
+      </div>
+    }
+  }
+</section>

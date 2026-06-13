@@ -1,0 +1,40 @@
+<section class="registration-container">
+  <h1>Crear Nueva Cuenta de Heroe</h1>
+  <p>Registrate para gestionar tus superheroes favoritos.</p>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="hero-form">
+    <div class="form-group">
+      <label for="nombre">Nombre Completo</label>
+      <input id="nombre" type="text" formControlName="nombre" placeholder="Ej. Tony Stark">
+      @if (registerForm.get('nombre')?.invalid && registerForm.get('nombre')?.touched) {
+        <span class="error">El nombre es requerido y debe tener minimo 3 caracteres.</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="email">Correo Electronico</label>
+      <input id="email" type="email" formControlName="email" placeholder="heroe@avengers.com">
+      @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+        <span class="error">Ingresa un correo valido.</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="password">Contrasena</label>
+      <input id="password" type="password" formControlName="password" placeholder="******">
+      @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+        <span class="error">Minimo 6 caracteres.</span>
+      }
+    </div>
+
+    <button type="submit" [disabled]="registerForm.invalid || loading" class="btn-submit">
+      {{ loading ? 'Registrando...' : 'Registrar Usuario' }}
+    </button>
+
+    @if (message) {
+      <div [ngClass]="{ 'msg-success': !isError, 'msg-error': isError }" class="feedback">
+        {{ message }}
+      </div>
+    }
+  </form>
+</section>

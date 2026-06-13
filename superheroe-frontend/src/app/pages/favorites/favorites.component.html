@@ -1,0 +1,30 @@
+<section class="favorites-container">
+  <h1>Mis Heroes Favoritos</h1>
+  <p class="message">{{ message }}</p>
+
+  @if (loading) {
+    <div class="loading">Cargando...</div>
+  } @else if (favorites.length > 0) {
+    <div class="hero-grid">
+      @for (hero of favorites; track hero.id) {
+        <article class="hero-card">
+          <img [src]="imagePath(hero.imagen_url)" [alt]="hero.nombre" class="hero-image">
+          <div class="hero-content">
+            <h2>{{ hero.nombre }}</h2>
+            <p><strong>Poder:</strong> {{ hero.poder }}</p>
+            <p><strong>Fortaleza:</strong> {{ hero.fortaleza }}</p>
+            <p><strong>Resistencia:</strong> {{ hero.resistencia }}</p>
+            <p><strong>Debilidad:</strong> {{ hero.debilidad }}</p>
+            <button type="button" class="btn-danger" (click)="removeFromFavorites(hero)">
+              Remover de Favoritos
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <p>No tienes heroes favoritos. Explora el catalogo.</p>
+    </div>
+  }
+</section>
